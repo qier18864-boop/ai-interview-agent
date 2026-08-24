@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -33,45 +33,45 @@
     <header>
         <div>
             <h1>AI Interview Agent</h1>
-            <p>岗位分析、面试题生成与答案点评</p>
+            <p>Job analysis, interview question generation, and answer review</p>
         </div>
-        <div id="status" class="status">就绪</div>
+        <div id="status" class="status">Ready</div>
     </header>
     <div class="workspace">
         <section>
-            <h2>面试任务</h2>
+            <h2>Interview Task</h2>
             <div class="row">
                 <div>
-                    <label for="mode">任务类型</label>
+                    <label for="mode">Task Type</label>
                     <select id="mode">
-                        <option value="ANALYZE_JOB">分析岗位</option>
-                        <option value="GENERATE_QUESTIONS">生成面试题</option>
-                        <option value="REVIEW_ANSWER">点评答案</option>
+                        <option value="ANALYZE_JOB">Analyze Job</option>
+                        <option value="GENERATE_QUESTIONS">Generate Questions</option>
+                        <option value="REVIEW_ANSWER">Review Answer</option>
                     </select>
                 </div>
                 <div>
-                    <label for="role">目标岗位</label>
-                    <input id="role" value="AI 后端开发实习生">
+                    <label for="role">Target Role</label>
+                    <input id="role" value="AI Backend Development Intern">
                 </div>
             </div>
-            <label for="jobDescription">岗位描述</label>
-            <textarea id="jobDescription" placeholder="粘贴岗位 JD"></textarea>
-            <label for="resume">个人背景</label>
-            <textarea id="resume" placeholder="粘贴简历或项目背景"></textarea>
-            <label for="question">面试题</label>
-            <textarea id="question" placeholder="点评答案时填写"></textarea>
-            <label for="answer">候选人回答</label>
-            <textarea id="answer" placeholder="点评答案时填写"></textarea>
+            <label for="jobDescription">Job Description</label>
+            <textarea id="jobDescription" placeholder="Paste a job description"></textarea>
+            <label for="resume">Candidate Background</label>
+            <textarea id="resume" placeholder="Paste a resume or project background"></textarea>
+            <label for="question">Interview Question</label>
+            <textarea id="question" placeholder="Required when reviewing an answer"></textarea>
+            <label for="answer">Candidate Answer</label>
+            <textarea id="answer" placeholder="Required when reviewing an answer"></textarea>
             <div class="actions">
-                <button data-mode="ANALYZE_JOB">分析岗位</button>
-                <button data-mode="GENERATE_QUESTIONS">流式生成题目</button>
-                <button data-mode="REVIEW_ANSWER">点评答案</button>
-                <button id="clear" class="secondary">清空结果</button>
+                <button data-mode="ANALYZE_JOB">Analyze Job</button>
+                <button data-mode="GENERATE_QUESTIONS">Stream Questions</button>
+                <button data-mode="REVIEW_ANSWER">Review Answer</button>
+                <button id="clear" class="secondary">Clear</button>
             </div>
         </section>
         <section>
-            <h2>AI 输出</h2>
-            <pre id="result">选择一个任务开始。</pre>
+            <h2>AI Output</h2>
+            <pre id="result">Choose a task to begin.</pre>
         </section>
     </div>
 </main>
@@ -90,7 +90,7 @@
     async function execute(mode) {
         const streaming = mode === 'GENERATE_QUESTIONS';
         buttons.forEach(button => button.disabled = true);
-        status.textContent = streaming ? '正在流式生成...' : '正在生成...';
+        status.textContent = streaming ? 'Streaming...' : 'Generating...';
         result.textContent = '';
         try {
             const response = await fetch(`/api/interview/${streaming ? 'stream' : 'execute'}`, { method: 'POST', headers: { 'Content-Type': 'application/json', ...(streaming ? { 'Accept': 'text/event-stream' } : {}) }, body: JSON.stringify(payload(mode)) });
@@ -108,15 +108,15 @@
                     result.scrollTop = result.scrollHeight;
                 }
             }
-            status.textContent = '完成';
+            status.textContent = 'Completed';
         } catch (error) {
-            result.textContent = `请求失败：${error.message}`;
-            status.textContent = '失败';
+            result.textContent = `Request failed: ${error.message}`;
+            status.textContent = 'Failed';
         } finally { buttons.forEach(button => button.disabled = false); }
     }
 
     buttons.forEach(button => button.addEventListener('click', () => { document.querySelector('#mode').value = button.dataset.mode; execute(button.dataset.mode); }));
-    document.querySelector('#clear').addEventListener('click', () => { result.textContent = '选择一个任务开始。'; status.textContent = '就绪'; });
+    document.querySelector('#clear').addEventListener('click', () => { result.textContent = 'Choose a task to begin.'; status.textContent = 'Ready'; });
 </script>
 </body>
 </html>

@@ -38,11 +38,11 @@ class ApplicationContextTest {
                         .content("""
                                 {
                                   "mode": "ANALYZE_JOB",
-                                  "role": "AI 后端开发实习生"
+                                  "role": "AI Backend Development Intern"
                                 }
                                 """))
                 .andExpect(status().isBadRequest())
-                .andExpect(content().string(containsString("jobDescription 不能为空")));
+                .andExpect(content().string(containsString("jobDescription must not be blank")));
     }
 
     @Test
@@ -52,11 +52,11 @@ class ApplicationContextTest {
                         .content("""
                                 {
                                   "mode": "UNKNOWN",
-                                  "role": "AI 后端开发实习生",
-                                  "jobDescription": "Spring Boot AI 应用"
+                                  "role": "AI Backend Development Intern",
+                                  "jobDescription": "Build AI applications with Spring Boot"
                                 }
                                 """))
                 .andExpect(status().isBadRequest())
-                .andExpect(content().string(containsString("mode 必须是")));
+                .andExpect(content().string(containsString("mode must be")));
     }
 }

@@ -7,9 +7,9 @@ Content-Type: application/json
 
 {
   "mode": "ANALYZE_JOB",
-  "role": "AI 应用开发实习生",
-  "jobDescription": "负责 Spring Boot 后端开发，使用大模型 API、RAG 和工具调用构建 AI 应用。",
-  "resume": "软件工程专业，完成过 Java Spring Boot 知识库问答项目。"
+  "role": "AI Application Development Intern",
+  "jobDescription": "Build AI applications with Spring Boot, LLM APIs, RAG, and tool calling.",
+  "resume": "Software engineering student with a Java Spring Boot knowledge-base QA project."
 }
 
 ### Generate interview questions
@@ -19,9 +19,9 @@ Content-Type: application/json
 
 {
   "mode": "GENERATE_QUESTIONS",
-  "role": "AI 后端开发实习生",
-  "jobDescription": "要求掌握 Java、Spring Boot、MySQL、Redis，了解 RAG 和 Agent。",
-  "resume": "完成过文档解析、Kafka、向量检索和 SSE 流式问答项目。"
+  "role": "AI Backend Development Intern",
+  "jobDescription": "Requires Java, Spring Boot, MySQL, Redis, and familiarity with RAG and agents.",
+  "resume": "Completed projects involving document parsing, Kafka, vector search, and SSE streaming QA."
 }
 
 ### Review an answer
@@ -30,7 +30,7 @@ Content-Type: application/json
 
 {
   "mode": "REVIEW_ANSWER",
-  "role": "AI 后端开发实习生",
-  "question": "为什么在文件上传后使用 Outbox，而不是直接发送 Kafka？",
-  "answer": "因为数据库事务和 Kafka 发送不是一个事务，直接发送可能导致数据库成功但消息丢失。Outbox 把待发送事件和业务数据放在同一个数据库事务里，再异步投递。"
+  "role": "AI Backend Development Intern",
+  "question": "Why use an Outbox after file upload instead of sending directly to Kafka?",
+  "answer": "Database writes and Kafka sends are not one transaction. A direct send can lose an event after a successful database commit. The Outbox stores the business data and event in the same database transaction, then publishes asynchronously."
 }

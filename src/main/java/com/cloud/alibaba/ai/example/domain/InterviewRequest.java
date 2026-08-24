@@ -3,8 +3,8 @@ package com.cloud.alibaba.ai.example.domain;
 import jakarta.validation.constraints.NotBlank;
 
 public record InterviewRequest(
-        @NotBlank(message = "mode 不能为空") String mode,
-        @NotBlank(message = "role 不能为空") String role,
+        @NotBlank(message = "must not be blank") String mode,
+        @NotBlank(message = "must not be blank") String role,
         String jobDescription,
         String resume,
         String question,

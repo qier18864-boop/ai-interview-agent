@@ -14,14 +14,14 @@ class InterviewRubricToolTest {
     @Test
     void exposesInterviewRubricTool() {
         assertEquals("interview_rubric", tool.getToolDefinition().name());
-        assertTrue(tool.getToolDefinition().description().contains("评价标准"));
+        assertTrue(tool.getToolDefinition().description().contains("evaluation criteria"));
     }
 
     @Test
     void returnsAnswerReviewRubric() {
-        String result = tool.call("{\"mode\":\"REVIEW_ANSWER\",\"role\":\"AI 后端开发\"}");
+        String result = tool.call("{\"mode\":\"REVIEW_ANSWER\",\"role\":\"AI Backend Development\"}");
 
-        assertTrue(result.contains("技术正确性"));
-        assertTrue(result.contains("AI 后端开发"));
+        assertTrue(result.contains("technical correctness"));
+        assertTrue(result.contains("AI Backend Development"));
     }
 }

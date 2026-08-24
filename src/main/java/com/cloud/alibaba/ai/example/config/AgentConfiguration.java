@@ -21,7 +21,7 @@ public class AgentConfiguration {
     public ReactAgent reactAgent() throws GraphStateException {
         return ReactAgent.builder()
                 .name("interview_coach")
-                .description("面向求职者的 AI 面试教练，能够分析岗位、生成问题并点评回答")
+                .description("AI interview coach that analyzes jobs, generates questions, and reviews answers for job seekers")
                 .model(chatModel)
                 .saver(new MemorySaver())
                 .tools(new InterviewRubricTool().toolCallback())

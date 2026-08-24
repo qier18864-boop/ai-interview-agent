@@ -41,22 +41,22 @@ public class InterviewAgentService {
 
     private void validate(InterviewRequest request) {
         if (request == null) {
-            throw new IllegalArgumentException("请求体不能为空");
+            throw new IllegalArgumentException("Request body must not be blank");
         }
         String mode = normalizeMode(request.mode());
         if (request.role() == null || request.role().isBlank()) {
-            throw new IllegalArgumentException("role 不能为空");
+            throw new IllegalArgumentException("role must not be blank");
         }
         if (("ANALYZE_JOB".equals(mode) || "GENERATE_QUESTIONS".equals(mode))
                 && isBlank(request.jobDescription())) {
-            throw new IllegalArgumentException("jobDescription 不能为空");
+            throw new IllegalArgumentException("jobDescription must not be blank");
         }
         if ("REVIEW_ANSWER".equals(mode)) {
             if (isBlank(request.question())) {
-                throw new IllegalArgumentException("question 不能为空");
+                throw new IllegalArgumentException("question must not be blank");
             }
             if (isBlank(request.answer())) {
-                throw new IllegalArgumentException("answer 不能为空");
+                throw new IllegalArgumentException("answer must not be blank");
             }
         }
     }
@@ -66,7 +66,7 @@ public class InterviewAgentService {
         if (!normalized.equals("ANALYZE_JOB")
                 && !normalized.equals("GENERATE_QUESTIONS")
                 && !normalized.equals("REVIEW_ANSWER")) {
-            throw new IllegalArgumentException("mode 必须是 ANALYZE_JOB、GENERATE_QUESTIONS 或 REVIEW_ANSWER");
+            throw new IllegalArgumentException("mode must be ANALYZE_JOB, GENERATE_QUESTIONS, or REVIEW_ANSWER");
         }
         return normalized;
     }
@@ -87,27 +87,27 @@ public class InterviewAgentService {
 
     private String buildPrompt(InterviewRequest request, String mode) {
         return """
-                你是一名严谨的 AI 求职面试教练，目标岗位是：%s。
-                当前任务类型：%s。
-                你必须先调用 interview_rubric 工具获取本任务的评价标准，再完成回答。
-                只使用用户提供的信息，不要编造候选人的经历。输出使用中文，结构清晰，给出可执行建议。
+                You are a rigorous AI interview coach for the target role: %s.
+                Current task type: %s.
+                You must call the interview_rubric tool to obtain task-specific evaluation criteria before responding.
+                Use only the information provided by the user. Do not invent candidate experience. Respond in English with a clear structure and actionable recommendations.
 
-                岗位描述：
+                Job description:
                 %s
 
-                候选人简历/背景：
+                Candidate resume/background:
                 %s
 
-                面试题：
+                Interview question:
                 %s
 
-                候选人回答：
+                Candidate answer:
                 %s
 
-                输出要求：
-                ANALYZE_JOB：输出岗位核心要求、匹配项、缺口和优先级排序的准备计划。
-                GENERATE_QUESTIONS：输出 5 道题，每道包含考察点、难度和回答要点。
-                REVIEW_ANSWER：按 100 分制评分，指出做得好的地方、具体问题和一版更好的回答结构。
+                Output requirements:
+                ANALYZE_JOB: Provide core job requirements, matches, gaps, and a prioritized preparation plan.
+                GENERATE_QUESTIONS: Provide five questions. Each question must include focus areas, difficulty, and answer guidance.
+                REVIEW_ANSWER: Score the answer out of 100, identify strengths and specific issues, and provide an improved answer structure.
                 """.formatted(
                 request.role(),
                 mode,
@@ -119,6 +119,6 @@ public class InterviewAgentService {
     }
 
     private String valueOrDefault(String value) {
-        return value == null || value.isBlank() ? "（未提供）" : value.trim();
+        return value == null || value.isBlank() ? "Not provided" : value.trim();
     }
 }
